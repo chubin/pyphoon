@@ -11,6 +11,7 @@ written in Pascal in 1979 (and later translated to C)
 import sys
 import os
 import argparse
+import calendar
 import datetime
 import time
 import locale
@@ -264,7 +265,11 @@ def main():
     args = vars(parser.parse_args())
 
     try:
-        dateobj = time.mktime(dateutil.parser.parse(args['date']).timetuple())
+        parsed = dateutil.parser.parse(args['date'])
+        if parsed.utcoffset() is None:
+            dateobj = time.mktime(parsed.timetuple())
+        else:
+            dateobj = calendar.timegm(parsed.utctimetuple())
     except Exception as err:  # pylint: disable=broad-except
         fatal(f"Can't parse date: {args['date']}")
 

@@ -69,7 +69,11 @@ Supported dateformats:
 * 2016-03-01
 * 03-01-2016
 * 03/01/2016
+* 2023-08-01T18:31:34Z
 * etc.
+
+Dates without a timezone use local time. Dates with `Z` or a numeric UTC
+offset such as `-04:00` refer to the same instant on every system.
 
 Displayed information:
 
